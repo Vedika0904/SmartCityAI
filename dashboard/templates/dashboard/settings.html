@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">🚦 Smart City AI</div>
+
+    <ul>
+        <li><a href="{% url 'dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="{% url 'live_monitoring' %}">📹 Live Monitoring</a></li>
+        <li><a href="{% url 'traffic_analysis' %}">📊 Traffic Analysis</a></li>
+        <li><a href="{% url 'vehicle_tracking' %}">🚗 Vehicle Tracking</a></li>
+        <li><a href="{% url 'incident' %}">🚨 Incidents</a></li>
+        <li><a href="{% url 'report' %}">📄 Reports</a></li>
+        <li><a href="{% url 'setting' %}">⚙ Settings</a></li>
+    </ul>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h2>⚙ System Settings</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>AI Detection</h3>
+            <h1>ON</h1>
+            <p>YOLOv8 Active</p>
+        </div>
+
+        <div class="card">
+            <h3>Cameras</h3>
+            <h1>3</h1>
+            <p>Connected</p>
+        </div>
+
+        <div class="card">
+            <h3>Storage</h3>
+            <h1>85%</h1>
+            <p>Used Space</p>
+        </div>
+
+        <div class="card">
+            <h3>System</h3>
+            <h1>OK</h1>
+            <p>Running Normally</p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

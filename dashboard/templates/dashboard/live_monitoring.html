@@ -1,0 +1,30 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="section-title">📹 Live Monitoring</h2>
+
+<div class="camera-grid">
+
+    <div class="camera-card">
+        <video autoplay muted loop controls>
+            <source src="{% static 'videos/camera1.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="camera-card">
+        <video autoplay muted loop controls>
+            <source src="{% static 'videos/camera2.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="camera-card">
+        <video autoplay muted loop controls>
+            <source src="{% static 'videos/camera3.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+</div>
+
+{% endblock %}

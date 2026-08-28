@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart City AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            🚦 Smart City AI
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'dashboard' %}">
+                    🏠 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'live_monitoring' %}">
+                    📹 Live Monitoring
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'traffic_analysis' %}">
+                    📊 Traffic Analysis
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'vehicle_tracking' %}">
+                    🚗 Vehicle Tracking
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'incident' %}">
+                    🚨 Incidents
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'report' %}">
+                    📄 Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'setting' %}">
+                    ⚙ Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <div>
+                <h2>🚦 Smart City AI Dashboard</h2>
+            </div>
+
+            <div class="top-controls">
+
+                <input
+                    type="text"
+                    class="search-box"
+                    placeholder="Search..."
+                >
+
+                <span>🕒 Live Monitoring</span>
+
+            </div>
+
+        </div>
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Incidents</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        🚦 Smart City AI
+    </div>
+
+    <ul>
+        <li><a href="{% url 'dashboard' %}">🏠 Dashboard</a></li>
+        <li><a href="{% url 'live_monitoring' %}">📹 Live Monitoring</a></li>
+        <li><a href="{% url 'traffic_analysis' %}">📊 Traffic Analysis</a></li>
+        <li><a href="{% url 'vehicle_tracking' %}">🚗 Vehicle Tracking</a></li>
+        <li><a href="{% url 'incident' %}">🚨 Incidents</a></li>
+        <li><a href="{% url 'report' %}">📄 Reports</a></li>
+        <li><a href="{% url 'setting' %}">⚙ Settings</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h2>🚨 Incident Management</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Accidents</h3>
+            <h1>12</h1>
+            <p>Reported Today</p>
+        </div>
+
+        <div class="card">
+            <h3>Traffic Violations</h3>
+            <h1>28</h1>
+            <p>Detected by AI</p>
+        </div>
+
+        <div class="card">
+            <h3>Emergency Alerts</h3>
+            <h1>5</h1>
+            <p>Active Alerts</p>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <h1>SAFE</h1>
+            <p>City Monitoring Active</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Recent Incidents</h2>
+
+    <div class="alerts-panel">
+
+        <div class="alert-card">
+            🚗 Accident detected at Junction A
+        </div>
+
+        <div class="alert-card">
+            🚦 Signal malfunction at Highway Road
+        </div>
+
+        <div class="alert-card">
+            🚨 Heavy congestion at City Center
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<h2 class="section-title">📊 Traffic Analysis</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Peak Traffic</h3>
+        <h1>180</h1>
+        <p>Vehicles/Hour</p>
+    </div>
+
+    <div class="card">
+        <h3>Average Traffic</h3>
+        <h1>110</h1>
+        <p>Vehicles/Hour</p>
+    </div>
+
+    <div class="card">
+        <h3>Peak Time</h3>
+        <h1>12 PM</h1>
+        <p>Rush Hour</p>
+    </div>
+
+</div>
+
+<div class="analytics-box">
+    <h2>Traffic Flow Analytics</h2>
+    <canvas id="trafficChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+new Chart(document.getElementById('trafficChart'), {
+    type: 'line',
+    data: {
+        labels: ['6 AM','8 AM','10 AM','12 PM','2 PM','4 PM','6 PM'],
+        datasets: [{
+            label: 'Vehicles',
+            data: [50,80,120,180,150,100,70]
+        }]
+    }
+});
+</script>
+
+{% endblock %}

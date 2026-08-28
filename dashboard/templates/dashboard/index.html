@@ -1,0 +1,254 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Statistics Cards -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>🚗 Cars</h3>
+        <h1>{{ camera.cars }}</h1>
+        <p>+12% Today</p>
+    </div>
+
+    <div class="card">
+        <h3>🚌 Buses</h3>
+        <h1>{{ camera.buses }}</h1>
+        <p>+8% Today</p>
+    </div>
+
+    <div class="card">
+        <h3>🚚 Trucks</h3>
+        <h1>{{ camera.trucks }}</h1>
+        <p>-4% Today</p>
+    </div>
+
+    <div class="card">
+        <h3>🏍 Motorcycles</h3>
+        <h1>{{ camera.motorcycles }}</h1>
+        <p>Live Count</p>
+    </div>
+
+    <div class="card">
+        <h3>🚘 Total Vehicles</h3>
+        <h1>{{ camera.total_vehicles }}</h1>
+        <p>Across Camera</p>
+    </div>
+
+    <div class="card">
+        <h3>🚦 Traffic Status</h3>
+        <h1>{{ camera.traffic_status }}</h1>
+        <p>Moderate Traffic Flow</p>
+    </div>
+
+</div>
+
+<!-- Live Monitoring -->
+
+<h2 class="section-title">
+    📹 Live Camera Monitoring
+</h2>
+
+<div class="camera-grid">
+
+    <div class="camera-card">
+        <video controls autoplay muted loop>
+            <source src="{% static 'videos/camera1.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="camera-card">
+        <video controls autoplay muted loop>
+            <source src="{% static 'videos/camera2.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="camera-card">
+        <video controls autoplay muted loop>
+            <source src="{% static 'videos/camera3.mp4' %}" type="video/mp4">
+        </video>
+    </div>
+
+</div>
+
+    <!-- Analytics -->
+
+    <div class="analytics-box">
+
+        <div class="analytics-header">
+
+            <div class="analytics-title">
+                <h2>📊 Traffic Flow Analytics</h2>
+                <p>AI-powered vehicle movement analysis</p>
+            </div>
+
+            <div class="analytics-status">
+                ● LIVE
+            </div>
+
+        </div>
+
+        <div class="chart-summary">
+
+            <div class="summary-item">
+                <span>Peak Traffic</span>
+                <strong>320</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Average Speed</span>
+                <strong>48 km/h</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Congestion</span>
+                <strong>Medium</strong>
+            </div>
+
+        </div>
+
+        <div class="chart-wrapper">
+            <canvas id="trafficChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Alerts -->
+
+    <div class="alerts-panel">
+
+        <h2>🚨 Recent Alerts</h2>
+
+        <div class="alert-card">
+            Accident detected at Junction A
+        </div>
+
+        <div class="alert-card">
+            Heavy congestion near City Center
+        </div>
+
+        <div class="alert-card">
+            Traffic signal malfunction
+        </div>
+
+        <div class="alert-card">
+            Emergency vehicle detected
+        </div>
+
+    </div>
+
+</div>
+
+<!-- City Overview -->
+
+<div class="map-box">
+    <iframe
+        src="https://maps.google.com/maps?q=Kolhapur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="100%"
+        style="border:0;">
+    </iframe>
+</div>
+
+<!-- Chart -->
+
+<script>
+
+const ctx = document.getElementById('trafficChart');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: [
+            '6 AM',
+            '8 AM',
+            '10 AM',
+            '12 PM',
+            '2 PM',
+            '4 PM',
+            '6 PM'
+        ],
+
+        datasets: [{
+
+            label: 'Vehicle Count',
+
+            data: [
+                80,
+                150,
+                240,
+                180,
+                220,
+                280,
+                320
+            ],
+
+            borderColor: '#3b82f6',
+
+            backgroundColor: 'rgba(59,130,246,0.15)',
+
+            fill: true,
+
+            tension: 0.4
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+                    color: '#ffffff'
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                ticks: {
+                    color: '#cbd5e1'
+                },
+
+                grid: {
+                    color: 'rgba(255,255,255,0.05)'
+                }
+
+            },
+
+            y: {
+
+                ticks: {
+                    color: '#cbd5e1'
+                },
+
+                grid: {
+                    color: 'rgba(255,255,255,0.05)'
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
